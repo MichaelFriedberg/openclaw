@@ -1,0 +1,16 @@
+services:
+  openclaw:
+    build: .
+    container_name: openclaw
+    stdin_open: true
+    tty: true
+    volumes:
+      # Persist openclaw config
+      - openclaw-config:/home/openclaw/.openclaw
+      # Mount your projects directory (adjust path as needed)
+      - ~/Projects:/home/openclaw/projects
+    environment:
+      - TERM=xterm-256color
+
+volumes:
+  openclaw-config:
